@@ -1,0 +1,25 @@
+
+> test
+> node --test
+
+✔ đặt được một lịch hợp lệ (552.6571ms)
+✔ giờ kết thúc không sau giờ bắt đầu thì bị từ chối (9.6475ms)
+✔ đặt chồng giờ cùng phòng bị từ chối (39.0878ms)
+✔ hai lịch liền kề đều được nhận (40.3352ms)
+✔ chuỗi lặp trùng một tuần thì báo ngày trùng, chưa lưu gì (69.9318ms)
+✔ đặt lặp 3 tuần tạo đúng 3 buổi cách nhau 7 ngày (84.977ms)
+✔ hủy lịch chỉ đổi trạng thái, không xóa dòng (113.3908ms)
+✔ hủy lịch không tồn tại trả 404 (10.4493ms)
+✔ tiêu chí 1: hủy lịch trong tương lai thì được (715.1158ms)
+✔ tiêu chí 2: hủy lịch đã qua (ngày hôm qua) bị từ chối 409, lịch vẫn Đã đặt (72.0256ms)
+✔ tiêu chí 2: hủy lịch đã bắt đầu trong hôm nay bị từ chối 409, lịch vẫn Đã đặt (99.659ms)
+✔ tiêu chí 3: hủy các buổi còn lại chỉ hủy những buổi chưa bắt đầu (51.8498ms)
+✔ tiêu chí 3: hủy các buổi còn lại khi tất cả buổi đều đã qua bị từ chối 409 (44.4588ms)
+ℹ tests 13
+ℹ suites 0
+ℹ pass 13
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1428.8866

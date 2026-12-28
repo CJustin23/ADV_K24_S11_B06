@@ -1,0 +1,140 @@
+=== MUTATION 1: chi so ngay, bo qua gio bat dau trong hom nay ===
+
+> test
+> node --test
+
+✔ đặt được một lịch hợp lệ (950.5823ms)
+✔ giờ kết thúc không sau giờ bắt đầu thì bị từ chối (13.4107ms)
+✔ đặt chồng giờ cùng phòng bị từ chối (43.5899ms)
+✔ hai lịch liền kề đều được nhận (37.0987ms)
+✔ chuỗi lặp trùng một tuần thì báo ngày trùng, chưa lưu gì (99.3737ms)
+✔ đặt lặp 3 tuần tạo đúng 3 buổi cách nhau 7 ngày (15.1098ms)
+✔ hủy lịch chỉ đổi trạng thái, không xóa dòng (51.0134ms)
+✔ hủy lịch không tồn tại trả 404 (10.1838ms)
+✔ tiêu chí 1: hủy lịch trong tương lai thì được (965.6326ms)
+✔ tiêu chí 2: hủy lịch đã qua (ngày hôm qua) bị từ chối 409, lịch vẫn Đã đặt (65.5928ms)
+✖ tiêu chí 2: hủy lịch đã bắt đầu trong hôm nay bị từ chối 409, lịch vẫn Đã đặt (107.0488ms)
+✖ tiêu chí 3: hủy các buổi còn lại chỉ hủy những buổi chưa bắt đầu (46.9898ms)
+✔ tiêu chí 3: hủy các buổi còn lại khi tất cả buổi đều đã qua bị từ chối 409 (49.4686ms)
+ℹ tests 13
+ℹ suites 0
+ℹ pass 11
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1820.5192
+
+✖ failing tests:
+
+test at tests\cancel-future-only.test.js:58:1
+✖ tiêu chí 2: hủy lịch đã bắt đầu trong hôm nay bị từ chối 409, lịch vẫn Đã đặt (107.0488ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  200 !== 409
+  
+      at TestContext.<anonymous> (file:///C:/Users/Admin/Downloads/S11%20Bai06/ex06/app/tests/cancel-future-only.test.js:71:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 200,
+    expected: 409,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\cancel-future-only.test.js:77:1
+✖ tiêu chí 3: hủy các buổi còn lại chỉ hủy những buổi chưa bắt đầu (46.9898ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+  +   8,
+      9,
+      10
+    ]
+  
+      at TestContext.<anonymous> (file:///C:/Users/Admin/Downloads/S11%20Bai06/ex06/app/tests/cancel-future-only.test.js:96:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 8, 9, 10 ],
+    expected: [ 9, 10 ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+=== MUTATION 2: bo loc !hasStarted trong scope following ===
+
+> test
+> node --test
+
+✔ đặt được một lịch hợp lệ (965.5321ms)
+✔ giờ kết thúc không sau giờ bắt đầu thì bị từ chối (10.1257ms)
+✔ đặt chồng giờ cùng phòng bị từ chối (28.6093ms)
+✔ hai lịch liền kề đều được nhận (35.5743ms)
+✔ chuỗi lặp trùng một tuần thì báo ngày trùng, chưa lưu gì (32.7549ms)
+✔ đặt lặp 3 tuần tạo đúng 3 buổi cách nhau 7 ngày (18.0058ms)
+✔ hủy lịch chỉ đổi trạng thái, không xóa dòng (37.2371ms)
+✔ hủy lịch không tồn tại trả 404 (9.6134ms)
+✔ tiêu chí 1: hủy lịch trong tương lai thì được (964.7879ms)
+✔ tiêu chí 2: hủy lịch đã qua (ngày hôm qua) bị từ chối 409, lịch vẫn Đã đặt (41.4273ms)
+✔ tiêu chí 2: hủy lịch đã bắt đầu trong hôm nay bị từ chối 409, lịch vẫn Đã đặt (32.5495ms)
+✖ tiêu chí 3: hủy các buổi còn lại chỉ hủy những buổi chưa bắt đầu (35.0799ms)
+✖ tiêu chí 3: hủy các buổi còn lại khi tất cả buổi đều đã qua bị từ chối 409 (34.2113ms)
+ℹ tests 13
+ℹ suites 0
+ℹ pass 11
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1568.4498
+
+✖ failing tests:
+
+test at tests\cancel-future-only.test.js:77:1
+✖ tiêu chí 3: hủy các buổi còn lại chỉ hủy những buổi chưa bắt đầu (35.0799ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+  +   7,
+  +   8,
+      9,
+      10
+    ]
+  
+      at TestContext.<anonymous> (file:///C:/Users/Admin/Downloads/S11%20Bai06/ex06/app/tests/cancel-future-only.test.js:96:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 7, 8, 9, 10 ],
+    expected: [ 9, 10 ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests\cancel-future-only.test.js:106:1
+✖ tiêu chí 3: hủy các buổi còn lại khi tất cả buổi đều đã qua bị từ chối 409 (34.2113ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  200 !== 409
+  
+      at TestContext.<anonymous> (file:///C:/Users/Admin/Downloads/S11%20Bai06/ex06/app/tests/cancel-future-only.test.js:123:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 200,
+    expected: 409,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

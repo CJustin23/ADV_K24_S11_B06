@@ -1,0 +1,19 @@
+> test
+> node --test
+
+âœ” Ä‘áº·t Ä‘Æ°á»£c má»™t lá»‹ch há»£p lá»‡ (313.0833ms)
+âœ” giá» káº¿t thÃºc khÃ´ng sau giá» báº¯t Ä‘áº§u thÃ¬ bá»‹ tá»« chá»‘i (11.374ms)
+âœ” Ä‘áº·t chá»“ng giá» cÃ¹ng phÃ²ng bá»‹ tá»« chá»‘i (26.5065ms)
+âœ” hai lá»‹ch liá»n ká» Ä‘á»u Ä‘Æ°á»£c nháº­n (20.1464ms)
+âœ” chuá»—i láº·p trÃ¹ng má»™t tuáº§n thÃ¬ bÃ¡o ngÃ y trÃ¹ng, chÆ°a lÆ°u gÃ¬ (23.5148ms)
+âœ” Ä‘áº·t láº·p 3 tuáº§n táº¡o Ä‘Ãºng 3 buá»•i cÃ¡ch nhau 7 ngÃ y (15.3744ms)
+âœ” há»§y lá»‹ch chá»‰ Ä‘á»•i tráº¡ng thÃ¡i, khÃ´ng xÃ³a dÃ²ng (29.1354ms)
+âœ” há»§y lá»‹ch khÃ´ng tá»“n táº¡i tráº£ 404 (8.1577ms)
+â„¹ tests 8
+â„¹ suites 0
+â„¹ pass 8
+â„¹ fail 0
+â„¹ cancelled 0
+â„¹ skipped 0
+â„¹ todo 0
+â„¹ duration_ms 744.3454

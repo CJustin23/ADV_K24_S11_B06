@@ -1,0 +1,4 @@
+=== GIT DIFF --STAT (REFACTOR) ===
+ server/index.js | 98 ++++++++++++++++++++++++++++++++-------------------------
+ 1 file changed, 56 insertions(+), 42 deletions(-)
+=== GIT DIFF -- TESTS (REFACTOR) ===

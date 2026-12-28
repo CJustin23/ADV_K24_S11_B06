@@ -1,0 +1,105 @@
+
+> test
+> node --test
+
+✔ đặt được một lịch hợp lệ (461.3299ms)
+✔ giờ kết thúc không sau giờ bắt đầu thì bị từ chối (9.8363ms)
+✔ đặt chồng giờ cùng phòng bị từ chối (40.3796ms)
+✔ hai lịch liền kề đều được nhận (28.6469ms)
+✔ chuỗi lặp trùng một tuần thì báo ngày trùng, chưa lưu gì (42.5557ms)
+✔ đặt lặp 3 tuần tạo đúng 3 buổi cách nhau 7 ngày (14.8395ms)
+✔ hủy lịch chỉ đổi trạng thái, không xóa dòng (35.7972ms)
+✔ hủy lịch không tồn tại trả 404 (5.9469ms)
+✔ tiêu chí 1: hủy lịch trong tương lai thì được (609.5697ms)
+✖ tiêu chí 2: hủy lịch đã qua (ngày hôm qua) bị từ chối 409, lịch vẫn Đã đặt (28.8835ms)
+✖ tiêu chí 2: hủy lịch đã bắt đầu trong hôm nay bị từ chối 409, lịch vẫn Đã đặt (27.1979ms)
+✖ tiêu chí 3: hủy các buổi còn lại chỉ hủy những buổi chưa bắt đầu (24.7013ms)
+✖ tiêu chí 3: hủy các buổi còn lại khi tất cả buổi đều đã qua bị từ chối 409 (24.4155ms)
+ℹ tests 13
+ℹ suites 0
+ℹ pass 9
+ℹ fail 4
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1130.5706
+
+✖ failing tests:
+
+test at tests\cancel-future-only.test.js:39:1
+✖ tiêu chí 2: hủy lịch đã qua (ngày hôm qua) bị từ chối 409, lịch vẫn Đã đặt (28.8835ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  200 !== 409
+  
+      at TestContext.<anonymous> (file:///C:/Users/Admin/Downloads/S11%20Bai06/ex06/app/tests/cancel-future-only.test.js:52:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 200,
+    expected: 409,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\cancel-future-only.test.js:58:1
+✖ tiêu chí 2: hủy lịch đã bắt đầu trong hôm nay bị từ chối 409, lịch vẫn Đã đặt (27.1979ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  200 !== 409
+  
+      at TestContext.<anonymous> (file:///C:/Users/Admin/Downloads/S11%20Bai06/ex06/app/tests/cancel-future-only.test.js:71:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 200,
+    expected: 409,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\cancel-future-only.test.js:77:1
+✖ tiêu chí 3: hủy các buổi còn lại chỉ hủy những buổi chưa bắt đầu (24.7013ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+  +   7,
+  +   8,
+      9,
+      10
+    ]
+  
+      at TestContext.<anonymous> (file:///C:/Users/Admin/Downloads/S11%20Bai06/ex06/app/tests/cancel-future-only.test.js:96:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 7, 8, 9, 10 ],
+    expected: [ 9, 10 ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests\cancel-future-only.test.js:106:1
+✖ tiêu chí 3: hủy các buổi còn lại khi tất cả buổi đều đã qua bị từ chối 409 (24.4155ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  200 !== 409
+  
+      at TestContext.<anonymous> (file:///C:/Users/Admin/Downloads/S11%20Bai06/ex06/app/tests/cancel-future-only.test.js:123:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 200,
+    expected: 409,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
