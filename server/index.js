@@ -8,6 +8,60 @@ import {db} from './db.js';
 
 const distDir = resolve(fileURLToPath(new URL('../dist', import.meta.url)));
 const port = Number(process.env.PORT) || 5191;
+const CANCEL_STARTED_ERROR = 'Không thể hủy lịch đã bắt đầu hoặc đã qua';
+
+const parseBookingStart = (date, startTime) => {
+  const [year, month, day] = date.split('-').map(Number);
+  const [hour, minute] = startTime.split(':').map(Number);
+  return new Date(year, month - 1, day, hour, minute, 0, 0);
+};
+
+const hasBookingStarted = (booking, now = new Date()) =>
+  parseBookingStart(booking.date, booking.startTime) <= now;
+
+const markBookingsCancelled = (ids) => {
+  if (ids.length === 0) return;
+  const cancelStmt = db.prepare("UPDATE bookings SET status = 'cancelled' WHERE id = ?");
+  db.exec('BEGIN');
+  try {
+    for (const id of ids) {
+      cancelStmt.run(id);
+    }
+    db.exec('COMMIT');
+  } catch (error) {
+    db.exec('ROLLBACK');
+    throw error;
+  }
+};
+
+const cancelBooking = (existing, scope, now = new Date()) => {
+  if (scope === 'following' && existing.seriesId) {
+    const candidates = db
+      .prepare(
+        "SELECT id, date, start_time AS startTime FROM bookings WHERE series_id = ? AND date >= ? AND status = 'booked' ORDER BY date ASC, start_time ASC, id ASC",
+      )
+      .all(existing.seriesId, existing.date);
+    const cancellableIds = candidates
+      .filter((row) => !hasBookingStarted(row, now))
+      .map((row) => row.id);
+
+    if ((candidates.length > 0 && cancellableIds.length === 0) || (candidates.length === 0 && hasBookingStarted(existing, now))) {
+      return {status: 409, body: {error: CANCEL_STARTED_ERROR}};
+    }
+
+    markBookingsCancelled(cancellableIds);
+    const resultStatus = cancellableIds.includes(existing.id) ? 'cancelled' : existing.status;
+    return {status: 200, body: {ok: true, id: existing.id, status: resultStatus, cancelledIds: cancellableIds}};
+  }
+
+  if (hasBookingStarted(existing, now)) {
+    return {status: 409, body: {error: CANCEL_STARTED_ERROR}};
+  }
+
+  const cancelledIds = existing.status === 'booked' ? [existing.id] : [];
+  markBookingsCancelled(cancelledIds);
+  return {status: 200, body: {ok: true, id: existing.id, status: 'cancelled', cancelledIds}};
+};
 
 const MIME_TYPES = {
   '.html': 'text/html; charset=utf-8',
@@ -198,48 +252,8 @@ createServer(async (request, response) => {
       .get(bookingId);
     if (!existing) return send(response, 404, {error: 'Không tìm thấy lịch đặt'});
 
-    const now = new Date();
-    const hasStarted = (booking) => {
-      const [year, month, day] = booking.date.split('-').map(Number);
-      const [hour, minute] = booking.startTime.split(':').map(Number);
-      return new Date(year, month - 1, day, hour, minute, 0, 0) <= now;
-    };
-
-    let cancelledIds = [];
-    if (scope === 'following' && existing.seriesId) {
-      const candidates = db
-        .prepare("SELECT id, date, start_time AS startTime FROM bookings WHERE series_id = ? AND date >= ? AND status = 'booked' ORDER BY date ASC, start_time ASC, id ASC")
-        .all(existing.seriesId, existing.date);
-      const cancellable = candidates.filter((row) => !hasStarted(row));
-      if ((candidates.length > 0 && cancellable.length === 0) || (candidates.length === 0 && hasStarted(existing))) {
-        return send(response, 409, {error: 'Không thể hủy lịch đã bắt đầu hoặc đã qua'});
-      }
-      cancelledIds = cancellable.map((row) => row.id);
-      if (cancelledIds.length > 0) {
-        const cancelStmt = db.prepare("UPDATE bookings SET status = 'cancelled' WHERE id = ?");
-        db.exec('BEGIN');
-        try {
-          for (const id of cancelledIds) {
-            cancelStmt.run(id);
-          }
-          db.exec('COMMIT');
-        } catch (error) {
-          db.exec('ROLLBACK');
-          throw error;
-        }
-      }
-    } else {
-      if (hasStarted(existing)) {
-        return send(response, 409, {error: 'Không thể hủy lịch đã bắt đầu hoặc đã qua'});
-      }
-      if (existing.status === 'booked') {
-        db.prepare("UPDATE bookings SET status = 'cancelled' WHERE id = ?").run(bookingId);
-        cancelledIds = [bookingId];
-      }
-    }
-
-    const resultStatus = cancelledIds.includes(bookingId) ? 'cancelled' : existing.status;
-    return send(response, 200, {ok: true, id: bookingId, status: resultStatus, cancelledIds});
+    const result = cancelBooking(existing, scope);
+    return send(response, result.status, result.body);
   }
   if (url.pathname.startsWith('/api/')) {
     return send(response, 404, {error: 'Không tìm thấy'});
