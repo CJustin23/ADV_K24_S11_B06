@@ -193,29 +193,53 @@ createServer(async (request, response) => {
       if (parsed?.scope === 'following') scope = 'following';
     }
 
-    const existing = db.prepare('SELECT id, status, series_id AS seriesId, date FROM bookings WHERE id = ?').get(bookingId);
+    const existing = db
+      .prepare('SELECT id, status, series_id AS seriesId, date, start_time AS startTime FROM bookings WHERE id = ?')
+      .get(bookingId);
     if (!existing) return send(response, 404, {error: 'Không tìm thấy lịch đặt'});
+
+    const now = new Date();
+    const hasStarted = (booking) => {
+      const [year, month, day] = booking.date.split('-').map(Number);
+      const [hour, minute] = booking.startTime.split(':').map(Number);
+      return new Date(year, month - 1, day, hour, minute, 0, 0) <= now;
+    };
 
     let cancelledIds = [];
     if (scope === 'following' && existing.seriesId) {
-      cancelledIds = db
-        .prepare("SELECT id FROM bookings WHERE series_id = ? AND date >= ? AND status = 'booked' ORDER BY date ASC, id ASC")
-        .all(existing.seriesId, existing.date)
-        .map((row) => row.id);
+      const candidates = db
+        .prepare("SELECT id, date, start_time AS startTime FROM bookings WHERE series_id = ? AND date >= ? AND status = 'booked' ORDER BY date ASC, start_time ASC, id ASC")
+        .all(existing.seriesId, existing.date);
+      const cancellable = candidates.filter((row) => !hasStarted(row));
+      if ((candidates.length > 0 && cancellable.length === 0) || (candidates.length === 0 && hasStarted(existing))) {
+        return send(response, 409, {error: 'Không thể hủy lịch đã bắt đầu hoặc đã qua'});
+      }
+      cancelledIds = cancellable.map((row) => row.id);
       if (cancelledIds.length > 0) {
-        db.prepare("UPDATE bookings SET status = 'cancelled' WHERE series_id = ? AND date >= ? AND status = 'booked'").run(
-          existing.seriesId,
-          existing.date,
-        );
+        const cancelStmt = db.prepare("UPDATE bookings SET status = 'cancelled' WHERE id = ?");
+        db.exec('BEGIN');
+        try {
+          for (const id of cancelledIds) {
+            cancelStmt.run(id);
+          }
+          db.exec('COMMIT');
+        } catch (error) {
+          db.exec('ROLLBACK');
+          throw error;
+        }
       }
     } else {
+      if (hasStarted(existing)) {
+        return send(response, 409, {error: 'Không thể hủy lịch đã bắt đầu hoặc đã qua'});
+      }
       if (existing.status === 'booked') {
         db.prepare("UPDATE bookings SET status = 'cancelled' WHERE id = ?").run(bookingId);
         cancelledIds = [bookingId];
       }
     }
 
-    return send(response, 200, {ok: true, id: bookingId, status: 'cancelled', cancelledIds});
+    const resultStatus = cancelledIds.includes(bookingId) ? 'cancelled' : existing.status;
+    return send(response, 200, {ok: true, id: bookingId, status: resultStatus, cancelledIds});
   }
   if (url.pathname.startsWith('/api/')) {
     return send(response, 404, {error: 'Không tìm thấy'});
